@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>Bott-Billing</Name>
+  <Repository>invoiceshelf/invoiceshelf:next</Repository>
+  <Registry>https://hub.docker.com/r/invoiceshelf/invoiceshelf</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RobbieBott/InvoiceShelf/tree/unraid-v3/docker/unraid-v3/native</Support>
+  <Project>https://github.com/InvoiceShelf/InvoiceShelf</Project>
+  <Overview>Bott Billing runs the official InvoiceShelf v3 prerelease image with its built-in SQLite database in one container. Alpha: use test data, keep backups and review updates.</Overview>
+  <Category>Productivity:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL/>
+  <Icon/>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Config Name="Web UI Port" Target="8080" Default="8091" Mode="tcp" Description="Host port for private LAN access. If changed, update Application URL and Stateful Domains too." Type="Port" Display="always" Required="true" Mask="false">8091</Config>
+  <Config Name="Application URL" Target="APP_URL" Default="http://UNRAID_IP:8091" Mode="" Description="Exact private LAN URL or configured HTTPS URL." Type="Variable" Display="always" Required="true" Mask="false">http://UNRAID_IP:8091</Config>
+  <Config Name="Stateful Domains" Target="SANCTUM_STATEFUL_DOMAINS" Default="UNRAID_IP:8091" Mode="" Description="Host and port, without scheme. Match Application URL." Type="Variable" Display="always" Required="true" Mask="false">UNRAID_IP:8091</Config>
+  <Config Name="Storage" Target="/var/www/html/storage" Default="/mnt/user/appdata/bott-billing/storage" Mode="rw" Description="Invoices, database, uploads, settings, encryption keys and logs. Must be writable by UID 82." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/bott-billing/storage</Config>
+  <Config Name="Modules" Target="/var/www/html/Modules" Default="/mnt/user/appdata/bott-billing/modules" Mode="rw" Description="Persistent extension directory. Must be writable by UID 82." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/bott-billing/modules</Config>
+  <Config Name="App Name" Target="APP_NAME" Default="BottBilling" Mode="" Description="Internal Laravel app identifier; configure visible company branding in InvoiceShelf." Type="Variable" Display="advanced" Required="true" Mask="false">BottBilling</Config>
+  <Config Name="Environment" Target="APP_ENV" Default="production" Mode="" Description="Production configuration; alpha software remains for testing only." Type="Variable" Display="advanced-hide" Required="true" Mask="false">production</Config>
+  <Config Name="Debug" Target="APP_DEBUG" Default="false" Mode="" Description="Keep false to avoid exposing sensitive diagnostics." Type="Variable" Display="advanced-hide" Required="true" Mask="false">false</Config>
+  <Config Name="Timezone" Target="APP_TIMEZONE" Default="America/Chicago" Mode="" Description="Business timezone." Type="Variable" Display="always" Required="true" Mask="false">America/Chicago</Config>
+  <Config Name="Database Driver" Target="DB_CONNECTION" Default="sqlite" Mode="" Description="Integrated SQLite database; no external DB container." Type="Variable" Display="advanced-hide" Required="true" Mask="false">sqlite</Config>
+  <Config Name="Database File" Target="DB_DATABASE" Default="/var/www/html/storage/app/database.sqlite" Mode="" Description="Keep this path inside the persistent storage mount." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/var/www/html/storage/app/database.sqlite</Config>
+  <Config Name="Cache" Target="CACHE_STORE" Default="file" Mode="" Description="Local persistent storage; no Redis container required." Type="Variable" Display="advanced-hide" Required="true" Mask="false">file</Config>
+  <Config Name="Session Driver" Target="SESSION_DRIVER" Default="file" Mode="" Description="Local file session storage." Type="Variable" Display="advanced-hide" Required="true" Mask="false">file</Config>
+  <Config Name="Session Lifetime" Target="SESSION_LIFETIME" Default="240" Mode="" Description="Session lifetime in minutes." Type="Variable" Display="advanced-hide" Required="true" Mask="false">240</Config>
+  <Config Name="Secure Session Cookie" Target="SESSION_SECURE_COOKIE" Default="false" Mode="" Description="Use true when configured for HTTPS through a trusted proxy." Type="Variable" Display="advanced-hide" Required="true" Mask="false">false</Config>
+  <Config Name="Trusted Proxies" Target="TRUSTED_PROXIES" Default="127.0.0.1" Mode="" Description="For HTTPS proxy access, set the actual trusted proxy IP or subnet." Type="Variable" Display="advanced-hide" Required="true" Mask="false">127.0.0.1</Config>
+  <Config Name="Scheduler" Target="SCHEDULER_ENABLED" Default="true" Mode="" Description="Run recurring invoice and overdue tasks inside this container." Type="Variable" Display="advanced-hide" Required="true" Mask="false">true</Config>
+  <Config Name="Remote PDF Assets" Target="DOMPDF_ENABLE_REMOTE" Default="false" Mode="" Description="Keep remote PDF assets disabled unless explicitly required." Type="Variable" Display="advanced-hide" Required="true" Mask="false">false</Config>
+  <Config Name="Powered By Footer" Target="INVOICESHELF_POWERED_BY" Default="false" Mode="" Description="Disable the optional powered-by footer, while keeping upstream license and source links intact." Type="Variable" Display="advanced-hide" Required="true" Mask="false">false</Config>
+  <Config Name="Managed Mode" Target="INVOICESHELF_MANAGED" Default="false" Mode="" Description="Allow self-hosted configuration and writable modules." Type="Variable" Display="advanced-hide" Required="true" Mask="false">false</Config>
+</Container>
