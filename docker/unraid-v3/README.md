@@ -1,5 +1,7 @@
 # Bott Billing — Unraid installation (InvoiceShelf 3)
 
+**Recommended for a new Unraid install:** use the [native single-container SQLite template](native/README.md). The following Compose/MariaDB instructions are retained as an alternative or for existing deployments; the native template does not migrate their data.
+
 This is a deployment-only configuration for the **official** InvoiceShelf 3.0.0-alpha.18 image. It does not build or patch the fork's core. The old 2.x `custom` branch remains available for reference.
 
 **Alpha warning:** This version is intended by its authors for evaluation, not production. Start on a private LAN with disposable records. Back up the data and test every update before depending on the installation for real invoicing. Square and Stripe automatic payment processing are not implemented here.
