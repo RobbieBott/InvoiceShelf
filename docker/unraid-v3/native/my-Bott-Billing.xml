@@ -13,7 +13,7 @@
   <Category>Productivity:</Category>
   <WebUI>http://[IP]:[PORT:8080]/</WebUI>
   <TemplateURL/>
-  <Icon/>
+  <Icon>https://raw.githubusercontent.com/RobbieBott/InvoiceShelf/unraid-v3/docker/unraid-v3/native/bott-billing.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
