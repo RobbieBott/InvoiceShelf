@@ -1,0 +1,54 @@
+# Bott Billing — official InvoiceShelf 3 alpha, not a custom image.
+name: bott-billing-v3
+services:
+  database:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: invoiceshelf
+      MARIADB_USER: invoiceshelf
+      MARIADB_PASSWORD: "${DB_PASSWORD:?Generate DB_PASSWORD with configure.sh}"
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?Generate DB_ROOT_PASSWORD with configure.sh}"
+    volumes:
+      - ./database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    restart: unless-stopped
+
+  webapp:
+    image: "invoiceshelf/invoiceshelf:${INVOICESHELF_VERSION:-3.0.0-alpha.18}"
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${WEB_PORT:-8091}:8080"
+    volumes:
+      - ./storage:/var/www/html/storage
+      - ./modules:/var/www/html/Modules
+    environment:
+      APP_NAME: BottBilling
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_KEY: "${APP_KEY:?Generate APP_KEY with configure.sh}"
+      APP_URL: "${APP_URL:?Set APP_URL with configure.sh}"
+      APP_TIMEZONE: America/Chicago
+      DB_CONNECTION: mariadb
+      DB_HOST: database
+      DB_PORT: "3306"
+      DB_DATABASE: invoiceshelf
+      DB_USERNAME: invoiceshelf
+      DB_PASSWORD: "${DB_PASSWORD:?Generate DB_PASSWORD with configure.sh}"
+      CACHE_STORE: file
+      SESSION_DRIVER: file
+      SESSION_LIFETIME: "240"
+      SESSION_SECURE_COOKIE: "${SESSION_SECURE_COOKIE:-false}"
+      SANCTUM_STATEFUL_DOMAINS: "${SANCTUM_STATEFUL_DOMAINS:?Set the correct host and port}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-127.0.0.1}"
+      SCHEDULER_ENABLED: "true"
+      DOMPDF_ENABLE_REMOTE: "false"
+      INVOICESHELF_POWERED_BY: "false"
+      INVOICESHELF_MANAGED: "false"
+    restart: unless-stopped
