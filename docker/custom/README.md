@@ -1,6 +1,10 @@
-# Custom InvoiceShelf deployment
+# Bott Billing — custom deployment
 
 This branch begins at InvoiceShelf **2.4.9** on the stable 2.x line. It is a licensed AGPL-3.0 fork owned by RobbieBott. Upstream release branches are retained for security updates; custom work belongs on `custom`.
+
+**Project name:** Bott Billing (working name). **Primary deployment target:** Unraid. DigitalOcean remains a supported alternative.
+
+**Branding decision:** Treat the application name, logo, colors and customer-facing company branding as separate configurable presentation settings. Renaming Bott Billing must not change the database, container volume names, session identifiers, public invoice tokens, or payment records. Keep the GitHub fork/repository name unchanged for easy upstream tracking.
 
 **Status:** Initial deployment configuration. Branding, online checkout, payment-gateway integrations and production deployment have not yet been implemented or validated.
 
@@ -44,7 +48,7 @@ Do not use upstream's automatic application updater to overwrite this fork. Revi
 
 ## Planned customization
 
-1. Confirm app name, logo and colors; expose instance branding consistently across staff login, navigation, customer portal, document output and browser icons. Retain licensing/attribution notices; remove only replaceable upstream promotional branding.
+1. Use Bott Billing as the initial staff-facing product name; make it configurable, and expose instance branding consistently across staff login, navigation and browser icons. Present each company's own name, logo and colors on its customer portal, emails, and document output. Confirm logo and colors later. Retain licensing/attribution notices; remove only replaceable upstream promotional branding.
 2. Add company-scoped payment-gateway configuration and credentials encrypted at rest. Gateways start disabled and support test/live modes with scoped permissions.
 3. Add Stripe Checkout and Square hosted checkout, using server-derived currency and outstanding amount. Never save or proxy raw card details; do not treat a checkout redirect as evidence of payment.
 4. Verify provider webhook signatures against raw request bodies and reconcile authoritative provider transaction state. Deduplicate provider events and transactions, lock the invoice/payment attempt in a transaction, validate tenant, amount and currency, and record a single receipt through existing payment bookkeeping. Handle stale/duplicate events, competing payments, under/overpayments, refunds and failures.
