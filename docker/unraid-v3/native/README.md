@@ -32,6 +32,10 @@ The helper creates only new appdata directories, gives storage and modules to th
 
 If port 8091 is taken, change Web UI Port, Application URL and Stateful Domains to match the available port before applying.
 
+### Login returns to the login page
+
+Verify the container is configured for the exact browser URL. For example, with private IP `192.168.1.5` and host port `8092`, set `APP_URL=http://192.168.1.5:8092`, `SANCTUM_STATEFUL_DOMAINS=192.168.1.5:8092`, `SESSION_DOMAIN=192.168.1.5` (no port), and `SESSION_SECURE_COOKIE=false` for plain HTTP LAN testing only. On an existing template without Session Domain, add a Variable named `SESSION_DOMAIN`. Apply the settings, then clear site cookies or try an incognito window at the exact URL. Do not change the database or application key. If the problem persists, inspect the container logs and effective session settings before changing anything further.
+
 ### Setup wizard permissions
 
 The v3 wizard checks the numeric modes of three directories (775), even if the container has already started and can write to them. If the wizard shows red permission checks, run this in the Unraid terminal while Bott-Billing is running:
