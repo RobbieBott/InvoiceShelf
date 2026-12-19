@@ -44,7 +44,7 @@ Refresh the setup page and recheck. This changes only directory modes, not datab
 
 ### Container icon
 
-The current template includes the Bott Billing icon. For an already installed container, open **Docker → Bott-Billing → Edit**, toggle **Advanced View**, set **Icon URL** to `https://raw.githubusercontent.com/RobbieBott/InvoiceShelf/unraid-v3/docker/unraid-v3/native/bott-billing.png`, and Apply. Retain the existing ports and appdata paths.
+The current template uses the official InvoiceShelf icon. For an already installed container, open **Docker → Bott-Billing → Edit**, toggle **Advanced View**, set **Icon URL** to `https://raw.githubusercontent.com/InvoiceShelf/InvoiceShelf/3.x/public/favicons/android-chrome-192x192.png`, and Apply. Retain the existing ports and appdata paths.
 
 ## Manual template import
 
