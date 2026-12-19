@@ -32,6 +32,20 @@ The helper creates only new appdata directories, gives storage and modules to th
 
 If port 8091 is taken, change Web UI Port, Application URL and Stateful Domains to match the available port before applying.
 
+### Setup wizard permissions
+
+The v3 wizard checks the numeric modes of three directories (775), even if the container has already started and can write to them. If the wizard shows red permission checks, run this in the Unraid terminal while Bott-Billing is running:
+
+```sh
+docker exec -u 0 Bott-Billing chmod 775 /var/www/html/storage/framework /var/www/html/storage/logs /var/www/html/bootstrap/cache
+```
+
+Refresh the setup page and recheck. This changes only directory modes, not database file or encryption-key permissions. Do not recursively chmod storage. The bootstrap cache is part of the container and may revert when recreated; this check is relevant to first-time installation.
+
+### Container icon
+
+The current template includes the Bott Billing icon. For an already installed container, open **Docker → Bott-Billing → Edit**, toggle **Advanced View**, set **Icon URL** to `https://raw.githubusercontent.com/RobbieBott/InvoiceShelf/unraid-v3/docker/unraid-v3/native/bott-billing.png`, and Apply. Retain the existing ports and appdata paths.
+
 ## Manual template import
 
 Alternatively, copy `my-Bott-Billing.xml` to Unraid's `/boot/config/plugins/dockerMan/templates-user/`, then use Add Container. Replace `UNRAID_IP` in Application URL / Stateful Domains and configure the real Storage/Modules paths. Before starting, create the two fresh directories with owner 82:82 and mode 0750. Do not recursively change permissions on an existing installation.
