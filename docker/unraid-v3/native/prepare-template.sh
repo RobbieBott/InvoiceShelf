@@ -62,6 +62,8 @@ fi
 # Create only new directories; do not recursively chown existing data.
 mkdir -m 0755 "$appdata"
 install -d -m 0750 -o 82 -g 82 "$appdata/storage" "$appdata/modules"
+# The first-run wizard requires these specific directory modes (775).
+install -d -m 0775 -o 82 -g 82 "$appdata/storage/framework" "$appdata/storage/logs"
 mkdir -p "$template_dir"
 ( set -o noclobber; cat "$tmp" > "$target" )
 echo "Prepared native template: $target"
