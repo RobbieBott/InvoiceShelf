@@ -1,4 +1,4 @@
-{{-- Bott Billing: Modern Studio.
+{{-- Modern Studio.
      The sidebar is fixed so it repeats on page continuations; the content
      remains a normal flow, not a single unpageable outer table row.
      A wide header variant protects the readability of extra item columns. --}}

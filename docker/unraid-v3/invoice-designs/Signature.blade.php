@@ -1,4 +1,4 @@
-{{-- Bott Billing: Signature. Uses InvoiceShelf's actual invoice data and stock monetary/tax partial. --}}
+{{-- Signature. Uses InvoiceShelf's actual invoice data and stock monetary/tax partial. --}}
 <!DOCTYPE html>
 <html>
 <head>
