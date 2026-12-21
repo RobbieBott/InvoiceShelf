@@ -13,7 +13,16 @@ bash /tmp/installInvoiceDesigns.sh
 
 The template names are case-sensitive and contain no prefixes, dashes or underscores; `Modern Studio` has a literal space. The installer percent-encodes that space for downloads and verifies that the exact name resolves to a custom Blade view.
 
-If the earlier prefixed versions have already been installed, the installer stops rather than creating duplicates or deleting templates that saved invoices might still reference. Preserve existing data and ask for the rename migration before removing anything.
+### Rename the previously installed designs
+
+If you installed the earlier prefixed designs, review [renameInvoiceDesigns.sh](renameInvoiceDesigns.sh), then run:
+
+```bash
+curl -fL -o /tmp/renameInvoiceDesigns.sh https://raw.githubusercontent.com/RobbieBott/InvoiceShelf/unraid-v3/docker/unraid-v3/invoice-designs/renameInvoiceDesigns.sh
+bash /tmp/renameInvoiceDesigns.sh
+```
+
+The script checks existing invoices, recurring invoices, and user default template settings for the old names. If any reference remains, it stops without modifying files; request a reference migration first. Otherwise it backs up the old files outside the picker, renames the files to Signature and Modern Studio, preserves any already-installed clean-name versions, clears compiled views, and validates the exact template names. No database records are changed. Close other InvoiceShelf sessions during the rename.
 
 The default container name is `Bott-Billing`. Supply a different name if needed, e.g. `bash /tmp/installInvoiceDesigns.sh MyInvoiceShelf`.
 
