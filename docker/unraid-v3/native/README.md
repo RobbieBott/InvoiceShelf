@@ -64,6 +64,8 @@ Back up the entire appdata directory, including the SQLite database, storage/app
 
 ## Branding and payments
 
+Install Robbie's two selectable [Signature and Modern Studio invoice designs](../invoice-designs/README.md) after completing setup. They live in persistent storage and do not require an image rebuild.
+
 The native container is named Bott-Billing and the internal app name is BottBilling. Configure customer-facing company name, logo, PDFs, email and portal settings inside the application. This is not a replacement of all InvoiceShelf labels or source/license notices. The image is unchanged and the optional powered-by footer is configured off. No Square or Stripe extension has been installed; a compatible module can later be stored in Modules.
 
 For LAN testing only. Do not port-forward the HTTP port to the internet. Before exposing an installation, configure a supported trusted HTTPS reverse proxy, exact APP_URL and SANCTUM_STATEFUL_DOMAINS, SESSION_SECURE_COOKIE=true and TRUSTED_PROXIES containing actual proxy addresses, then test authentication and restrict access appropriately.
